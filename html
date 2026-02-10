@@ -1,0 +1,204 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap">
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        font-family: 'Sacramento', cursive;
+        background: linear-gradient(135deg, #ffe6f0, #ffd6eb);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #container {
+        text-align: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    #question {
+        font-size: 55px;
+        margin-bottom: 20px;
+    }
+
+    button {
+        font-size: 22px;
+        padding: 12px 28px;
+        margin: 10px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+        position: absolute;
+    }
+
+    #yes-button {
+        background-color: #ff4d88;
+        color: white;
+        position: relative;
+    }
+
+    #no-button {
+        background-color: #cccccc;
+        left: 55%;
+        top: 55%;
+    }
+
+    /* GIF display */
+    #gif-container img {
+        width: 250px;
+        margin-top: 20px;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: fixed;
+        bottom: -50px;
+        font-size: 24px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+        from {
+            transform: translateY(0);
+            opacity: 0.7;
+        }
+        to {
+            transform: translateY(-110vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div id="container">
+
+    <div id="question">Will you be my valentine?</div>
+
+    <!-- GIF HOLDER -->
+    <div id="gif-container">
+        <!-- FIRST GIF (Dog) -->
+        <img id="valentine-gif"
+             src="Dog Doggo GIF - Dog Doggo Smiling - Discover & Share GIFs.gif"
+             alt="Dog GIF">
+    </div>
+
+    <button id="yes-button" onclick="selectOption('yes')">Yes</button>
+    <button id="no-button" onclick="selectOption('no')">No</button>
+
+</div>
+
+<script>
+let yesSize = 1;
+let noSize = 1;
+
+function selectOption(choice) {
+
+    if (choice === "no") {
+
+        // YES bigger
+        yesSize += 0.25;
+        document.getElementById("yes-button").style.transform =
+            `scale(${yesSize})`;
+
+        // NO smaller
+        noSize -= 0.1;
+        if (noSize < 0.2) noSize = 0.2;
+
+        const noBtn = document.getElementById("no-button");
+        noBtn.style.transform = `scale(${noSize})`;
+
+        moveNoButton();
+    }
+
+    if (choice === "yes") {
+
+        // Change text
+        document.getElementById("question").innerHTML =
+            "YAYYY 💖 I knew it!!";
+
+        // REPLACE GIF
+        document.getElementById("valentine-gif").src =
+            "fab6312d1142ad5.gif";
+
+        launchConfetti();
+    }
+}
+
+// Move NO when clicked
+function moveNoButton() {
+    const btn = document.getElementById("no-button");
+
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+// Floating hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (20 + Math.random() * 30) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}, 500);
+
+// Confetti
+function launchConfetti() {
+    for (let i = 0; i < 120; i++) {
+        const confetti = document.createElement("div");
+
+        confetti.style.position = "fixed";
+        confetti.style.width = "8px";
+        confetti.style.height = "8px";
+        confetti.style.backgroundColor =
+            `hsl(${Math.random() * 360}, 100%, 50%)`;
+
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.top = "-10px";
+        confetti.style.opacity = 0.8;
+        confetti.style.zIndex = 9999;
+
+        document.body.appendChild(confetti);
+
+        const fall = confetti.animate(
+            [
+                { transform: "translateY(0px) rotate(0deg)" },
+                {
+                    transform: `translateY(${window.innerHeight + 50}px)
+                                rotate(${Math.random() * 720}deg)`
+                }
+            ],
+            {
+                duration: 3000 + Math.random() * 2000,
+                easing: "linear"
+            }
+        );
+
+        fall.onfinish = () => confetti.remove();
+    }
+}
+</script>
+
+</body>
+</html>
+```
